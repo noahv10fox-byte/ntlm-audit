@@ -437,7 +437,9 @@ def audit_event(event: Event) -> list[Finding]:
 
     version = resolve_version(event)
     if version == "ntlmv1":
-        add("ntlmv1_downgrade", "critical", "NTLMv1 was negotiated; this is a downgrade from NTLMv2")
+        add(
+            "ntlmv1_downgrade", "critical", "NTLMv1 was negotiated; this is a downgrade from NTLMv2"
+        )
     elif version == "lm":
         add(
             "lm_authentication",
@@ -445,7 +447,11 @@ def audit_event(event: Event) -> list[Finding]:
             "LM authentication was negotiated; the LM response is weak and easy to crack",
         )
     if event.lm_response:
-        add("lm_response", "high", "an LM response is present; LM responses are weak and easy to crack")
+        add(
+            "lm_response",
+            "high",
+            "an LM response is present; LM responses are weak and easy to crack",
+        )
     if event.key_bits is not None and event.key_bits < 128:
         add(
             "weak_key_strength",
@@ -455,7 +461,11 @@ def audit_event(event: Event) -> list[Finding]:
     if _effective_flag(event, event.signing, "NEGOTIATE_SIGN") is False:
         add("signing_missing", "high", "NTLM signing is not enabled; messages can be modified")
     if _effective_flag(event, event.sealing, "NEGOTIATE_SEAL") is False:
-        add("sealing_missing", "medium", "NTLM sealing is not enabled; session traffic is not encrypted")
+        add(
+            "sealing_missing",
+            "medium",
+            "NTLM sealing is not enabled; session traffic is not encrypted",
+        )
     if _effective_flag(event, None, "NEGOTIATE_128") is False:
         add(
             "no_128bit_encryption",
