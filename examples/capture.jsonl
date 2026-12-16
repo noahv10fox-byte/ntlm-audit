@@ -1,0 +1,4 @@
+{"user": "alice", "domain": "CORP", "target": "fileserver", "ntlm_version": "NTLMv1", "lm_response": true, "channel_binding": false, "transport": "smb", "flags": ["NEGOTIATE_NTLM", "NEGOTIATE_SIGN", "NEGOTIATE_SEAL", "NEGOTIATE_56"], "key_bits": 56}
+{"user": "svc-backup", "domain": "CORP", "target": "dc01", "flags": ["NEGOTIATE_NTLM", "NEGOTIATE_SIGN", "NEGOTIATE_EXTENDED_SESSIONSECURITY", "NEGOTIATE_128", "NEGOTIATE_SEAL"], "transport": "ldap", "channel_binding": false}
+{"user": "bob", "domain": "CORP", "target": "sql01", "ntlm_version": "NTLMv2", "flags": ["NEGOTIATE_NTLM", "NEGOTIATE_128", "NEGOTIATE_SIGN", "NEGOTIATE_SEAL", "NEGOTIATE_EXTENDED_SESSIONSECURITY"], "transport": "smb", "tls": false, "channel_binding": true}
+{"user": "carol", "domain": "CORP", "target": "web01", "ntlm_version": "NTLMv2", "flags": "0x20080210", "channel_binding": true, "transport": "https"}
