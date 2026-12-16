@@ -1,0 +1,3 @@
+user,domain,target,ntlm_version,flags,channel_binding,tls,transport,lm_response,key_bits
+dave,CORP,app01,NTLMv1,NEGOTIATE_NTLM|NEGOTIATE_56,false,,http,true,56
+erin,CORP,app02,,NEGOTIATE_NTLM|NEGOTIATE_SIGN|NEGOTIATE_SEAL|NEGOTIATE_128|NEGOTIATE_EXTENDED_SESSIONSECURITY,true,true,https,,
